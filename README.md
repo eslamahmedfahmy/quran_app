@@ -12,9 +12,9 @@ Offline behavior (the device was offline in both shots):
 | --- | --- |
 | ![Cached](docs/screenshots/offline-cached-surah.png) | ![Error](docs/screenshots/offline-error-retry.png) |
 
-The offline tab (bundled text, no network needed):
+The offline tab (bundled text, no network needed) and the audio player (position 0:02 of 0:34):
 
-<img src="docs/screenshots/offline-text.png" width="240">
+<img src="docs/screenshots/offline-text.png" width="240"> <img src="docs/screenshots/audio-player.png" width="240">
 
 ## Features
 
@@ -73,7 +73,13 @@ Location is used only to ask the prayer times API for your position. "While in u
 
 ## Audio
 
-Each surah has one full recitation file streamed from the URL that api.quran.com returns (needs the network and the `INTERNET` permission). The player screen creates one `AudioPlayer` per opened screen, resumes after pause instead of restarting, resets when the file ends, shows a message if playback fails, and cancels its listeners on exit.
+Each surah has one full recitation file streamed from the URL that api.quran.com returns (needs the network and the `INTERNET` permission).
+
+Audio test on the web build in headless Chrome with the real Al-Fatihah file: the player showed a 0:34 duration and a moving position; Pause froze it and silenced the recorded audio; Resume continued from the same second (not from 0); a click on the slider jumped the position and the sound continued. The audio was recorded from a virtual sound device and had real level changes (mean about -20 dB, peak about -3 dB). Key frames:
+
+![Audio test frames](docs/screenshots/audio-test-frames.png)
+
+This does not prove behavior on a phone (see below). The player screen creates one `AudioPlayer` per opened screen, resumes after pause instead of restarting, resets when the file ends, shows a message if playback fails, and cancels its listeners on exit.
 
 ## Known gaps
 
@@ -85,7 +91,7 @@ Each surah has one full recitation file streamed from the URL that api.quran.com
 
 Verified:
 - `flutter analyze`: no issues.
-- `flutter test`: 18 tests pass (including a check that the offline file has 6236 verses in the right surah order) (models parsed from real API samples, error mapping, cache with a fake HTTP adapter, surah cubit, widget).
+- `flutter test`: 18 tests pass: models parsed from real API samples, error mapping, cache with a fake HTTP adapter, surah cubit, a widget test, and a check that the offline file has 6236 verses in the right surah order.
 - `flutter build web --release` builds. The screenshots above come from that build in headless Chrome, with the live APIs and a simulated location.
 
 Offline text: checked that every character in it exists in the `me_quran` font and that it renders in the app (screenshot above). It has not been compared word by word with a printed mushaf.
@@ -93,7 +99,8 @@ Offline text: checked that every character in it exists in the `me_quran` font a
 Not verified:
 - The Android and iOS builds, and the app on a device or emulator. No Android SDK was available here, so the plugin set was only checked by reading each plugin's Gradle config and by comparing with another app of the same author that builds in CI. Old locked plugin versions (for example `shared_preferences_android` 2.0.15) were upgraded for this reason. The CI workflow builds a debug APK on push.
 - Real GPS and the location permission dialogs.
-- Audio playback.
+- Audio on a phone: sound output, audio focus, interruptions (calls, headphones) and background or screen-off playback. Only the web build was tested (see the Audio section).
+- The loop and stop buttons, and surahs other than Al-Fatihah, in the audio player.
 
 ## Application ID
 
