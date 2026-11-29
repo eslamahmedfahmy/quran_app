@@ -1,17 +1,17 @@
 class ChaptersModel {
-  ChaptersModel({
-    required this.chapters,
-  });
+  ChaptersModel({required this.chapters});
   late final List<Chapters> chapters;
 
-  ChaptersModel.fromJson(Map<String, dynamic> json){
-    chapters = List.from(json['chapters']).map((e)=>Chapters.fromJson(e)).toList();
+  ChaptersModel.fromJson(Map<String, dynamic> json) {
+    chapters = List.from(json['chapters'])
+        .map((e) => Chapters.fromJson(e))
+        .toList();
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['chapters'] = chapters.map((e)=>e.toJson()).toList();
-    return _data;
+    final data = <String, dynamic>{};
+    data['chapters'] = chapters.map((e) => e.toJson()).toList();
+    return data;
   }
 }
 
@@ -39,7 +39,7 @@ class Chapters {
   late final List<int> pages;
   late final TranslatedName translatedName;
 
-  Chapters.fromJson(Map<String, dynamic> json){
+  Chapters.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     revelationPlace = json['revelation_place'];
     revelationOrder = json['revelation_order'];
@@ -53,38 +53,35 @@ class Chapters {
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['id'] = id;
-    _data['revelation_place'] = revelationPlace;
-    _data['revelation_order'] = revelationOrder;
-    _data['bismillah_pre'] = bismillahPre;
-    _data['name_simple'] = nameSimple;
-    _data['name_complex'] = nameComplex;
-    _data['name_arabic'] = nameArabic;
-    _data['verses_count'] = versesCount;
-    _data['pages'] = pages;
-    _data['translated_name'] = translatedName.toJson();
-    return _data;
+    final data = <String, dynamic>{};
+    data['id'] = id;
+    data['revelation_place'] = revelationPlace;
+    data['revelation_order'] = revelationOrder;
+    data['bismillah_pre'] = bismillahPre;
+    data['name_simple'] = nameSimple;
+    data['name_complex'] = nameComplex;
+    data['name_arabic'] = nameArabic;
+    data['verses_count'] = versesCount;
+    data['pages'] = pages;
+    data['translated_name'] = translatedName.toJson();
+    return data;
   }
 }
 
 class TranslatedName {
-  TranslatedName({
-    required this.languageName,
-    required this.name,
-  });
+  TranslatedName({required this.languageName, required this.name});
   late final String languageName;
   late final String name;
 
-  TranslatedName.fromJson(Map<String, dynamic> json){
+  TranslatedName.fromJson(Map<String, dynamic> json) {
     languageName = json['language_name'];
     name = json['name'];
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['language_name'] = languageName;
-    _data['name'] = name;
-    return _data;
+    final data = <String, dynamic>{};
+    data['language_name'] = languageName;
+    data['name'] = name;
+    return data;
   }
 }

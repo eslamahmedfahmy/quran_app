@@ -121,62 +121,43 @@ class Edition {
 }
 */
 class SurahModel {
-  SurahModel({
-    required this.verses,
-    required this.meta,
-  });
+  SurahModel({required this.verses, required this.meta});
   late final List<Verses> verses;
   late final Meta meta;
 
-  SurahModel.fromJson(Map<String, dynamic> json){
-    verses = List.from(json['verses']).map((e)=>Verses.fromJson(e)).toList();
+  SurahModel.fromJson(Map<String, dynamic> json) {
+    verses = List.from(json['verses']).map((e) => Verses.fromJson(e)).toList();
     meta = Meta.fromJson(json['meta']);
   }
-
-
 }
 
 class Verses {
-  Verses({
-    required this.id,
-    required this.verseKey,
-    required this.textIndopak,
-  });
+  Verses({required this.id, required this.verseKey, required this.textIndopak});
   late final int id;
   late final String verseKey;
   late final String textIndopak;
 
-  Verses.fromJson(Map<String, dynamic> json){
+  Verses.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     verseKey = json['verse_key'];
     textIndopak = json['text_indopak'];
   }
-
-
 }
 
 class Meta {
-  Meta({
-    required this.filters,
-  });
+  Meta({required this.filters});
   late final Filters filters;
 
-  Meta.fromJson(Map<String, dynamic> json){
+  Meta.fromJson(Map<String, dynamic> json) {
     filters = Filters.fromJson(json['filters']);
   }
-
-
 }
 
 class Filters {
-  Filters({
-    required this.chapterNumber,
-  });
+  Filters({required this.chapterNumber});
   late final String chapterNumber;
 
-  Filters.fromJson(Map<String, dynamic> json){
+  Filters.fromJson(Map<String, dynamic> json) {
     chapterNumber = json['chapter_number'];
   }
-
-
 }

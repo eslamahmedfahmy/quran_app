@@ -1,26 +1,28 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/screens/prayer/prayer_cubit/prayer_cubit.dart';
 import 'package:quran_app/screens/prayer/prayer_cubit/prayer_states.dart';
 import 'package:quran_app/utills/errors/colors.dart';
 import 'package:quran_app/utills/errors/diminsions.dart';
 import 'package:quran_app/widget/custom_prayer_time.dart';
-
+import 'package:quran_app/widget/error_retry.dart';
 
 class PrayerBodyScreen extends StatelessWidget {
   final double lat, long;
-  final  int day;
-  final  int month;
-  final  int year;
-  PrayerBodyScreen(
-      {Key? key,
-        required this.lat,
-        required this.long,
-        // required this.currentDate,
-        required this.day,required this.month,required this.year})
-      : super(key: key);
+  final int day;
+  final int month;
+  final int year;
+  PrayerBodyScreen({
+    super.key,
+    required this.lat,
+    required this.long,
+    // required this.currentDate,
+    required this.day,
+    required this.month,
+    required this.year,
+  });
 
-  List time = [
+  final List<String> time = [
     "Fajr",
     "Sunrise",
     "Dhuhr",
@@ -33,7 +35,7 @@ class PrayerBodyScreen extends StatelessWidget {
   ];
   @override
   Widget build(BuildContext context) {
-    //print("= " + currentDate.day.toString());
+    //debugPrint("= " + currentDate.day.toString());
     return BlocProvider(
       create: (context) => PrayerCubit()
         ..getTimingPrayer(
@@ -48,23 +50,26 @@ class PrayerBodyScreen extends StatelessWidget {
         builder: (context, state) {
           var cubit = PrayerCubit.get(context);
           if (cubit.isPrayer == true) {
-            return  Expanded(
+            return Expanded(
               flex: 2,
               child: Container(
                 height: Dimensions.height200 - Dimensions.height20,
                 margin: EdgeInsets.only(
-                    left: Dimensions.height20,
-                    right: Dimensions.height20,
-                    top: Dimensions.height20,
-                    bottom: Dimensions.height20),
+                  left: Dimensions.height20,
+                  right: Dimensions.height20,
+                  top: Dimensions.height20,
+                  bottom: Dimensions.height20,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColor.paraColor.withOpacity(.4),
-                  image:const DecorationImage(
-                      image: AssetImage("assets/images/sl.png"),
-                      fit: BoxFit.fill,
-                      opacity: .8),
-                  borderRadius:
-                  BorderRadius.all(Radius.circular(Dimensions.radius20)),
+                  color: AppColor.paraColor.withValues(alpha: .4),
+                  image: const DecorationImage(
+                    image: AssetImage("assets/images/sl.png"),
+                    fit: BoxFit.fill,
+                    opacity: .8,
+                  ),
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(Dimensions.radius20),
+                  ),
                 ),
                 child: ListView(
                   scrollDirection: Axis.horizontal,
@@ -75,42 +80,42 @@ class PrayerBodyScreen extends StatelessWidget {
                       children: [
                         CustomPrayerTime(
                           timeIndex: 0,
-                          titleName: cubit.prayerTimesModel.data[day].timings.Fajr,
+                          titleName:
+                              cubit.prayerTimesModel.data[day].timings.Fajr,
                           right: Dimensions.height10 / 2,
-                          left:Dimensions.height10*2 ,
+                          left: Dimensions.height10 * 2,
                         ),
                         CustomPrayerTime(
                           timeIndex: 2,
-                          titleName: cubit.prayerTimesModel.data[day].timings.Dhuhr,
+                          titleName:
+                              cubit.prayerTimesModel.data[day].timings.Dhuhr,
                           right: Dimensions.height10 / 2,
-                          left:Dimensions.height10 ,
+                          left: Dimensions.height10,
                         ),
 
                         CustomPrayerTime(
                           timeIndex: 3,
-                          titleName: cubit.prayerTimesModel.data[day]
-                              .timings.Asr,
+                          titleName:
+                              cubit.prayerTimesModel.data[day].timings.Asr,
                           right: Dimensions.height10 / 2,
-                          left:Dimensions.height10 ,
+                          left: Dimensions.height10,
                         ),
 
                         CustomPrayerTime(
                           timeIndex: 5,
-                          titleName: cubit.prayerTimesModel.data[day]
-                              .timings.Maghrib,
+                          titleName:
+                              cubit.prayerTimesModel.data[day].timings.Maghrib,
                           right: Dimensions.height10 / 2,
-                          left:Dimensions.height10 ,
+                          left: Dimensions.height10,
                         ),
 
                         CustomPrayerTime(
                           timeIndex: 6,
-                          titleName: cubit.prayerTimesModel.data[day]
-                              .timings.Isha,
-                          right: Dimensions.height10 *2,
-                          left:Dimensions.height10 ,
+                          titleName:
+                              cubit.prayerTimesModel.data[day].timings.Isha,
+                          right: Dimensions.height10 * 2,
+                          left: Dimensions.height10,
                         ),
-
-
                       ],
                     ),
                   ],
@@ -121,7 +126,7 @@ class PrayerBodyScreen extends StatelessWidget {
                   height:  Dimensions.height150,
                   margin: EdgeInsets.only(left: Dimensions.height20,right: Dimensions.height20,top: Dimensions.height20),
                   decoration: BoxDecoration(
-                    color: AppColor.paraColor.withOpacity(.4),
+                    color: AppColor.paraColor.withValues(alpha: .4),
                     borderRadius: BorderRadius.only(
                         topLeft: Radius.circular(Dimensions.radius30),
                         bottomRight: Radius.circular(Dimensions.radius30)),
@@ -229,20 +234,37 @@ class PrayerBodyScreen extends StatelessWidget {
               child: Container(
                 height: Dimensions.height200 - Dimensions.height20,
                 margin: EdgeInsets.only(
-                    left: Dimensions.height20,
-                    right: Dimensions.height20,
-                    top: Dimensions.height20,
-                    bottom: Dimensions.height20),
-                decoration: BoxDecoration(
-                  color: AppColor.paraColor.withOpacity(.4),
-                  image:const DecorationImage(
-                      image: AssetImage("assets/images/sl.png"),
-                      fit: BoxFit.fill,
-                      opacity: .8),
-                  borderRadius:
-                  BorderRadius.all(Radius.circular(Dimensions.radius20)),
+                  left: Dimensions.height20,
+                  right: Dimensions.height20,
+                  top: Dimensions.height20,
+                  bottom: Dimensions.height20,
                 ),
-                child:const Center(child: CircularProgressIndicator()),
+                decoration: BoxDecoration(
+                  color: AppColor.paraColor.withValues(alpha: .4),
+                  image: const DecorationImage(
+                    image: AssetImage("assets/images/sl.png"),
+                    fit: BoxFit.fill,
+                    opacity: .8,
+                  ),
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(Dimensions.radius20),
+                  ),
+                ),
+                child: const Center(child: CircularProgressIndicator()),
+              ),
+            );
+          } else if (state is PrayerErrorState) {
+            return Expanded(
+              flex: 2,
+              child: ErrorRetry(
+                message: state.message,
+                onRetry: () => cubit.getTimingPrayer(
+                  lat: lat,
+                  long: long,
+                  day: day,
+                  month: month,
+                  year: year,
+                ),
               ),
             );
           } else {
@@ -251,18 +273,21 @@ class PrayerBodyScreen extends StatelessWidget {
               child: Container(
                 height: Dimensions.height200 - Dimensions.height20,
                 margin: EdgeInsets.only(
-                    left: Dimensions.height20,
-                    right: Dimensions.height20,
-                    top: Dimensions.height20,
-                    bottom: Dimensions.height20),
+                  left: Dimensions.height20,
+                  right: Dimensions.height20,
+                  top: Dimensions.height20,
+                  bottom: Dimensions.height20,
+                ),
                 decoration: BoxDecoration(
-                  color: AppColor.paraColor.withOpacity(.4),
-                  image:const DecorationImage(
-                      image: AssetImage("assets/images/sl.png"),
-                      fit: BoxFit.fill,
-                      opacity: .8),
-                  borderRadius:
-                  BorderRadius.all(Radius.circular(Dimensions.radius20)),
+                  color: AppColor.paraColor.withValues(alpha: .4),
+                  image: const DecorationImage(
+                    image: AssetImage("assets/images/sl.png"),
+                    fit: BoxFit.fill,
+                    opacity: .8,
+                  ),
+                  borderRadius: BorderRadius.all(
+                    Radius.circular(Dimensions.radius20),
+                  ),
                 ),
               ),
             );
@@ -272,4 +297,3 @@ class PrayerBodyScreen extends StatelessWidget {
     );
   }
 }
-

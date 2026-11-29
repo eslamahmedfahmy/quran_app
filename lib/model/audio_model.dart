@@ -34,16 +34,12 @@ class AudioFiles {
 }
 */
 class AudioModel {
-  AudioModel({
-    required this.audioFile,
-  });
+  AudioModel({required this.audioFile});
   late final AudioFile audioFile;
 
-  AudioModel.fromJson(Map<String, dynamic> json){
+  AudioModel.fromJson(Map<String, dynamic> json) {
     audioFile = AudioFile.fromJson(json['audio_file']);
   }
-
-
 }
 
 class AudioFile {
@@ -56,11 +52,9 @@ class AudioFile {
   late final int chapterId;
   late final String audioUrl;
 
-  AudioFile.fromJson(Map<String, dynamic> json){
+  AudioFile.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     chapterId = json['chapter_id'];
     audioUrl = json['audio_url'];
   }
-
-
 }

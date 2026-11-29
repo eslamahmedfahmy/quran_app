@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/screens/search_screen.dart';
 import 'package:quran_app/shared/component/constains.dart';
 import 'package:quran_app/widget/custom_app_bar.dart';
 
 class Settings extends StatefulWidget {
-  const Settings({Key? key}) : super(key: key);
+  const Settings({super.key});
 
   @override
   State<Settings> createState() => _SettingsState();
@@ -24,24 +24,23 @@ class _SettingsState extends State<Settings> {
                   CustomAppBar(
                     searchOnPress: () {
                       showSearch(
-                          context: context, delegate: DataSearch(arabicName: arabicName));
+                        context: context,
+                        delegate: DataSearch(arabicName: arabicName),
+                      );
                     },
                     isDrawer: false,
                     url: "assets/images/arrow.png",
                     imageH: 22,
                     text: "Settings       ",
                     onPress: () {
-                      print("arrow backed");
+                      debugPrint("arrow backed");
                       Navigator.pop(context);
                     },
                   ),
-                  const SizedBox(height: 20,),
+                  const SizedBox(height: 20),
                   const Text(
                     'Arabic Font Size:',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                   ),
                   Slider(
                     value: arabicFontSize,
@@ -56,7 +55,9 @@ class _SettingsState extends State<Settings> {
                   Text(
                     "‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
                     style: TextStyle(
-                        fontFamily: 'quran', fontSize: arabicFontSize),
+                      fontFamily: 'quran',
+                      fontSize: arabicFontSize,
+                    ),
                     textDirection: TextDirection.rtl,
                   ),
                   const Padding(
@@ -65,10 +66,7 @@ class _SettingsState extends State<Settings> {
                   ),
                   const Text(
                     'Mushaf Mode Font Size:',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                    ),
+                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                   ),
                   Slider(
                     value: mushafFontSize,
@@ -83,30 +81,32 @@ class _SettingsState extends State<Settings> {
                   Text(
                     "‏ ‏‏ ‏‏‏‏ ‏‏‏‏‏‏ ‏",
                     style: TextStyle(
-                        fontFamily: 'quran', fontSize: mushafFontSize),
+                      fontFamily: 'quran',
+                      fontSize: mushafFontSize,
+                    ),
                     textDirection: TextDirection.rtl,
                   ),
-                  const SizedBox(
-                    height: 20,
-                  ),
+                  const SizedBox(height: 20),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              arabicFontSize = 28;
-                              mushafFontSize = 40;
-                            });
-                            saveSettings();
-                          },
-                          child: const Text('Reset')),
+                        onPressed: () {
+                          setState(() {
+                            arabicFontSize = 28;
+                            mushafFontSize = 40;
+                          });
+                          saveSettings();
+                        },
+                        child: const Text('Reset'),
+                      ),
                       ElevatedButton(
-                          onPressed: () {
-                            saveSettings();
-                            Navigator.of(context).pop();
-                          },
-                          child: const Text('Save')),
+                        onPressed: () {
+                          saveSettings();
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text('Save'),
+                      ),
                     ],
                   ),
                 ],
