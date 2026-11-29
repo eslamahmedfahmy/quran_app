@@ -147,7 +147,6 @@ class DetailsScreen extends StatelessWidget {
                     child: ListView.separated(
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
-                        AudioPlayer advancedPlayer = AudioPlayer();
                         return Container(
                           margin: const EdgeInsets.only(left: 20, right: 20),
                           child: Column(
@@ -192,6 +191,9 @@ class DetailsScreen extends StatelessWidget {
                                         ),
                                         IconButton(
                                           onPressed: () {
+                                            // One player per opened audio screen.
+                                            final advancedPlayer =
+                                                AudioPlayer();
                                             Navigator.push(
                                               context,
                                               MaterialPageRoute(

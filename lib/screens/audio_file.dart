@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/model/audio_model.dart';
@@ -25,6 +27,8 @@ class _AudioFileState extends State<AudioFile> {
   Duration _duration = Duration();
   Duration _postion = Duration();
   //final String path ="https://download.quranicaudio.com/qdc/abdul_baset/murattal/1.mp3";
+  final List<StreamSubscription<dynamic>> _subs = [];
+  bool _hasSource = false;
   bool isplaying = false;
   bool isPause = false;
   bool isLoop = false;
@@ -39,55 +43,70 @@ class _AudioFileState extends State<AudioFile> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    widget.advancedPlayer.onDurationChanged.listen((event) {
-      setState(() {
-        _duration = event;
-      });
-    });
-    widget.advancedPlayer.onPositionChanged.listen((event) {
-      setState(() {
-        _postion = event;
-      });
-    });
-
-    //this.widget.advancedPlayer.setSourceUrl(path);
-    widget.advancedPlayer.onPlayerComplete.listen((event) {
-      setState(() {
-        _postion = Duration(seconds: 0);
-        debugPrint("object is ss=$isplaying");
-        isplaying = true;
-        isRepeat = false;
-      });
-    });
+    final player = widget.advancedPlayer;
+    _subs.add(
+      player.onDurationChanged.listen((event) {
+        if (mounted) setState(() => _duration = event);
+      }),
+    );
+    _subs.add(
+      player.onPositionChanged.listen((event) {
+        if (mounted) setState(() => _postion = event);
+      }),
+    );
+    _subs.add(
+      player.onPlayerComplete.listen((event) {
+        if (!mounted) return;
+        setState(() {
+          _postion = Duration.zero;
+          isplaying = false;
+          _hasSource = false;
+          isRepeat = false;
+        });
+      }),
+    );
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
-    widget.advancedPlayer.release();
+    for (final sub in _subs) {
+      sub.cancel();
+    }
     widget.advancedPlayer.dispose();
+    super.dispose();
+  }
+
+  Future<void> _togglePlay(String audioPath) async {
+    final player = widget.advancedPlayer;
+    if (isplaying) {
+      setState(() => isplaying = false);
+      await player.pause();
+      return;
+    }
+    setState(() => isplaying = true);
+    try {
+      if (_hasSource) {
+        await player.resume();
+      } else {
+        await player.play(UrlSource(audioPath));
+        _hasSource = true;
+      }
+    } catch (e) {
+      debugPrint('Audio error: $e');
+      if (!mounted) return;
+      setState(() => isplaying = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Could not play the audio. Check your connection.'),
+        ),
+      );
+    }
   }
 
   Widget btnStart(String audioPath) {
     return IconButton(
       padding: EdgeInsets.only(bottom: 10),
-      onPressed: () {
-        if (isplaying == true) {
-          setState(() {
-            isplaying = false;
-          });
-          widget.advancedPlayer.pause();
-        } else {
-          setState(() {
-            isplaying = true;
-
-            //isRepeat=false;
-          });
-          UrlSource url = UrlSource(audioPath);
-          widget.advancedPlayer.play(url);
-        }
-      },
+      onPressed: () => _togglePlay(audioPath),
       icon: isplaying
           ? Icon(_icons[1], size: 50, color: AppColor.iconColor1)
           : Icon(_icons[0], size: 50, color: AppColor.iconColor1),
@@ -163,9 +182,7 @@ class _AudioFileState extends State<AudioFile> {
               setState(() {
                 isRepeat = false;
                 color = Colors.black;
-                UrlSource url = UrlSource(audioPath);
-                widget.advancedPlayer.play(url);
-                isplaying = true;
+                _togglePlay(audioPath);
               });
             } else {
               setState(() {
@@ -173,6 +190,8 @@ class _AudioFileState extends State<AudioFile> {
                 color = Colors.red;
                 widget.advancedPlayer.stop();
                 isplaying = false;
+                _hasSource = false;
+                _postion = Duration.zero;
               });
             }
           },
@@ -194,12 +213,15 @@ class _AudioFileState extends State<AudioFile> {
     );
   }
 
+  double get _sliderMax =>
+      _duration.inSeconds > 0 ? _duration.inSeconds.toDouble() : 1;
+
   Widget slider() {
     return Slider(
-      value: _postion.inSeconds.toDouble(),
+      value: _postion.inSeconds.toDouble().clamp(0, _sliderMax),
       activeColor: AppColor.iconColor1,
       inactiveColor: Colors.grey,
-      max: _duration.inSeconds.toDouble(),
+      max: _sliderMax,
       min: 0,
       onChanged: (value) {
         setState(() {

@@ -17,10 +17,10 @@ dependencies:
   dartz: ^0.10.1
   flutter_bloc: ^9.0.0
   bloc: ^9.0.0
-  awesome_dialog: ^3.0.2
+  awesome_dialog: ^3.3.0
   geolocator: ^14.0.0
   connectivity_plus: ^7.0.0
-  shared_preferences: ^2.0.17
+  shared_preferences: ^2.5.0
   audioplayers: ^6.0.0
   scrollable_positioned_list: ^0.3.5
 

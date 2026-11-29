@@ -71,6 +71,10 @@ Location is used only to ask the prayer times API for your position. "While in u
 - Offline Arabic text (`assets/hafs_smart_v8.json`): generated from the Uthmani text of [api.quran.com](https://api.quran.com) (`/quran/verses/uthmani`), 6236 verses. It is rendered with the `me_quran` font.
 - Fonts bundled in `assets/`: `me_quran` (license not checked) and `HafsSmart_08` (KFGQPC Hafs Smart; its embedded license allows free use and redistribution but not modification or sale). `HafsSmart_08` is a glyph-coded font and cannot display plain Unicode text.
 
+## Audio
+
+Each surah has one full recitation file streamed from the URL that api.quran.com returns (needs the network and the `INTERNET` permission). The player screen creates one `AudioPlayer` per opened screen, resumes after pause instead of restarting, resets when the file ends, shows a message if playback fails, and cancels its listeners on exit.
+
 ## Known gaps
 
 - The file name `hafs_smart_v8.json` is kept from the original code, but the text inside is plain Uthmani Unicode from api.quran.com, not the original KFGQPC glyph codes. That original file was never in the repository.
@@ -87,7 +91,7 @@ Verified:
 Offline text: checked that every character in it exists in the `me_quran` font and that it renders in the app (screenshot above). It has not been compared word by word with a printed mushaf.
 
 Not verified:
-- The Android and iOS builds on a device or emulator. The CI workflow builds a debug APK on push.
+- The Android and iOS builds, and the app on a device or emulator. No Android SDK was available here, so the plugin set was only checked by reading each plugin's Gradle config and by comparing with another app of the same author that builds in CI. Old locked plugin versions (for example `shared_preferences_android` 2.0.15) were upgraded for this reason. The CI workflow builds a debug APK on push.
 - Real GPS and the location permission dialogs.
 - Audio playback.
 
