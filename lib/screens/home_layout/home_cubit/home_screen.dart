@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/screens/search_screen.dart';
 import 'package:quran_app/shared/component/constains.dart';
 import 'package:quran_app/utills/errors/colors.dart';
@@ -9,8 +9,7 @@ import 'package:quran_app/widget/custom_tab_bar.dart';
 import 'package:quran_app/widget/small_text.dart';
 
 class HomeScreen extends StatelessWidget {
-  const HomeScreen({Key? key}) : super(key: key);
-
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -19,20 +18,26 @@ class HomeScreen extends StatelessWidget {
       children: [
         CustomAppBar(
           searchOnPress: () {
-            showSearch(context: context, delegate: DataSearch(arabicName: arabicName));
+            showSearch(
+              context: context,
+              delegate: DataSearch(arabicName: arabicName),
+            );
           },
         ),
         Container(
           padding: EdgeInsets.only(
-              left: Dimensions.height20, top: Dimensions.height20),
+            left: Dimensions.height20,
+            top: Dimensions.height20,
+          ),
           child: SmallText(
-              text: " Asalamu Alaikum !!!",
-              color: AppColor.textColor,
-              size: Dimensions.font15 + 1),
+            text: " Asalamu Alaikum !!!",
+            color: AppColor.textColor,
+            size: Dimensions.font15 + 1,
+          ),
         ),
 
         CustomCard(
-          title:  "${arabicName[bookmarkedSura - 1]['name']}",
+          title: "${arabicName[bookmarkedSura - 1]['name']}",
           numberOfAyah: "Ayah no. $bookmarkedAyah",
         ),
 
@@ -41,7 +46,3 @@ class HomeScreen extends StatelessWidget {
     );
   }
 }
-
-
-
-

@@ -1,27 +1,35 @@
+import 'package:material_ui/material_ui.dart';
+
 import 'dart:async';
+
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import 'check_internet_states.dart';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 
-class CheckInternetCubit extends Cubit<CheckInternetState>{
+class CheckInternetCubit extends Cubit<CheckInternetState> {
   CheckInternetCubit() : super(InitailInternetState());
 
-  static CheckInternetCubit get(context)=>BlocProvider.of(context);
+  static CheckInternetCubit get(BuildContext context) =>
+      BlocProvider.of(context);
 
   StreamSubscription? subscription;
-  void checkInternet(){
-    subscription=Connectivity().onConnectivityChanged.listen((ConnectivityResult result) {
-      if(result==ConnectivityResult.wifi||result==ConnectivityResult.mobile){
+  void checkInternet() {
+    subscription = Connectivity().onConnectivityChanged.listen((
+      List<ConnectivityResult> results,
+    ) {
+      if (results.any((r) => r != ConnectivityResult.none)) {
         emit(InternetConnectedState(message: "connected"));
-      }else{
+      } else {
         emit(InternetNotConnectedState(message: "Not Connected"));
       }
     });
   }
+
   @override
   Future<void> close() {
-    subscription!.cancel();
+    subscription?.cancel();
     return super.close();
   }
-
 }

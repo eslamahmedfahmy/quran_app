@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/check_internet/internet_cubit/check_internet_cubit.dart';
 import 'package:quran_app/check_internet/internet_cubit/check_internet_states.dart';
@@ -7,17 +7,15 @@ import 'package:quran_app/screens/askar/askar_screen.dart';
 import 'package:quran_app/screens/home_layout/home_cubit/home_cubit.dart';
 import 'package:quran_app/screens/home_layout/home_cubit/home_states.dart';
 import 'package:quran_app/screens/quran/surah/surah_cubit/setting.dart';
-import 'package:quran_app/screens/quran/surah/surah_cubit/test.dart';
+import 'package:quran_app/screens/quran/surah/surah_cubit/surah_list_screen.dart';
 import 'package:quran_app/screens/sebha/sebha_cubit/sebha_screen.dart';
 import 'package:quran_app/screens/surah_screen.dart';
 import 'package:quran_app/utills/errors/colors.dart';
 import 'package:quran_app/utills/errors/diminsions.dart';
-import 'package:quran_app/widget/customLoad.dart';
-
-
+import 'package:quran_app/widget/custom_load.dart';
 
 class HomeLayout extends StatelessWidget {
-  const HomeLayout({Key? key}) : super(key: key);
+  const HomeLayout({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -52,32 +50,35 @@ class HomeLayout extends StatelessWidget {
                   backgroundColor: AppColor.mainColor,
                   child: ListView(
                     children: <Widget>[
-                      SizedBox(
-                        height: Dimensions.height10*3,
-                      ),
+                      SizedBox(height: Dimensions.height10 * 3),
                       DrawerHeader(
-                        child: Container(
-                            height: Dimensions.height130,
-                            width: MediaQuery.of(context).size.width,
-                            child: Image.asset(
-                              "assets/images/allah.png",
-                            )),
-                        decoration:const BoxDecoration(
+                        decoration: const BoxDecoration(
                           color: Colors.transparent,
                         ),
+                        child: SizedBox(
+                          height: Dimensions.height130,
+                          width: MediaQuery.of(context).size.width,
+                          child: Image.asset("assets/images/allah.png"),
+                        ),
                       ),
-                      SizedBox(
-                        height: Dimensions.height20,
-                      ),
+                      SizedBox(height: Dimensions.height20),
                       GestureDetector(
                         onTap: () {
                           Navigator.of(context).pop();
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
-                                return (cubit.isChapter==false)? const CustomLoading():SurahScreen(chaptersModel: cubit.chaptersModel);
-                              }));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return (cubit.isChapter == false)
+                                    ? const CustomLoading()
+                                    : SurahScreen(
+                                        chaptersModel: cubit.chaptersModel,
+                                      );
+                              },
+                            ),
+                          );
                         },
-                        child:const Text(
+                        child: const Text(
                           'Surah',
                           style: TextStyle(
                             fontFamily: 'Avenir',
@@ -87,18 +88,20 @@ class HomeLayout extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                      SizedBox(
-                        height: Dimensions.height10*3.5,
-                      ),
+                      SizedBox(height: Dimensions.height10 * 3.5),
                       GestureDetector(
                         onTap: () {
                           Navigator.of(context).pop();
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
-                                return const TestScreen();
-                              }));
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
+                                return const SurahListScreen();
+                              },
+                            ),
+                          );
                         },
-                        child:const Text(
+                        child: const Text(
                           'Quran',
                           style: TextStyle(
                             fontFamily: 'Avenir',
@@ -108,19 +111,21 @@ class HomeLayout extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                      SizedBox(
-                        height: Dimensions.height10*3.5,
-                      ),
+                      SizedBox(height: Dimensions.height10 * 3.5),
 
                       GestureDetector(
                         onTap: () {
                           Navigator.of(context).pop();
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
                                 return const AskarScreen();
-                              }));
+                              },
+                            ),
+                          );
                         },
-                        child:const Text(
+                        child: const Text(
                           'Azkar',
                           style: TextStyle(
                             fontFamily: 'Avenir',
@@ -130,18 +135,20 @@ class HomeLayout extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                       ),
-                      SizedBox(
-                        height: Dimensions.height10*3.5,
-                      ),
+                      SizedBox(height: Dimensions.height10 * 3.5),
                       GestureDetector(
                         onTap: () {
                           Navigator.of(context).pop();
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
                                 return const AdayaScreen();
-                              }));
+                              },
+                            ),
+                          );
                         },
-                        child:const Text(
+                        child: const Text(
                           'Ad3ya',
                           style: TextStyle(
                             fontFamily: 'Avenir',
@@ -152,18 +159,20 @@ class HomeLayout extends StatelessWidget {
                         ),
                       ),
 
-                      SizedBox(
-                        height: Dimensions.height10*3.5,
-                      ),
+                      SizedBox(height: Dimensions.height10 * 3.5),
                       GestureDetector(
                         onTap: () {
                           Navigator.of(context).pop();
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
                                 return SebhaScreen();
-                              }));
+                              },
+                            ),
+                          );
                         },
-                        child:const Text(
+                        child: const Text(
                           'Sebha',
                           style: TextStyle(
                             fontFamily: 'Avenir',
@@ -174,18 +183,20 @@ class HomeLayout extends StatelessWidget {
                         ),
                       ),
 
-                      SizedBox(
-                        height: Dimensions.height10*3.5,
-                      ),
+                      SizedBox(height: Dimensions.height10 * 3.5),
                       GestureDetector(
                         onTap: () {
                           Navigator.of(context).pop();
-                          Navigator.push(context,
-                              MaterialPageRoute(builder: (context) {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) {
                                 return const Settings();
-                              }));
+                              },
+                            ),
+                          );
                         },
-                        child:const Text(
+                        child: const Text(
                           'Settings',
                           style: TextStyle(
                             fontFamily: 'Avenir',
@@ -195,11 +206,6 @@ class HomeLayout extends StatelessWidget {
                           textAlign: TextAlign.center,
                         ),
                       ),
-
-
-
-
-
                     ],
                   ),
                 ),
@@ -217,13 +223,12 @@ class HomeLayout extends StatelessWidget {
                       icon: Image.asset(
                         "assets/images/icon4.png",
                         color: Colors.black26,
-
                       ),
                       label: 'Home',
                       activeIcon: Image.asset(
                         "assets/images/icon4.png",
                         color: AppColor.iconColor1,
-                        scale:.9 ,
+                        scale: .9,
                       ),
                     ),
                     /////////////
@@ -237,14 +242,13 @@ class HomeLayout extends StatelessWidget {
                         ),
                       ),
                       label: 'Prayer Time',
-                      activeIcon:SizedBox(
+                      activeIcon: SizedBox(
                         height: 35,
                         width: 35,
                         child: Image.asset(
                           "assets/images/praying.png",
                           color: AppColor.iconColor1,
                           scale: .9,
-
                         ),
                       ),
                     ),

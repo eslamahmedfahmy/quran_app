@@ -1,41 +1,37 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/screens/quran/surah/surah_cubit/surah_builder.dart';
 import 'package:quran_app/shared/component/constains.dart';
 import 'package:quran_app/utills/errors/colors.dart';
 import 'package:quran_app/utills/errors/diminsions.dart';
 import 'package:quran_app/widget/small_text.dart';
+
 import 'big_text.dart';
 
 class CustomCard extends StatefulWidget {
-  final String title,numberOfAyah;
+  final String title, numberOfAyah;
 
-  const CustomCard({Key? key,required this.title,required this.numberOfAyah}) : super(key: key);
+  const CustomCard({
+    super.key,
+    required this.title,
+    required this.numberOfAyah,
+  });
 
   @override
   State<CustomCard> createState() => _CustomCardState();
 }
 
 class _CustomCardState extends State<CustomCard> {
-
   @override
   void initState() {
-    WidgetsBinding
-        .instance
-        .addPostFrameCallback(
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await readJson();
+      await getSettings();
 
-            (_) async{
-          await readJson();
-          await getSettings();
-
-          setState(() {
-            widget.title;
-            widget.numberOfAyah;
-          });
-        }
-
-
-
-    );
+      setState(() {
+        widget.title;
+        widget.numberOfAyah;
+      });
+    });
     super.initState();
   }
 
@@ -50,28 +46,32 @@ class _CustomCardState extends State<CustomCard> {
     return GestureDetector(
       onTap: () async {
         fabIsClicked = true;
-        if (await readBookmark() == true) {
+        final hasBookmark = await readBookmark();
+        if (!context.mounted) return;
+        if (hasBookmark == true) {
           Navigator.push(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => SurahBuilder(
-                    arabic: quran[0],
-                    sura: bookmarkedSura - 1,
-                    suraName: arabicName[bookmarkedSura - 1]['name'],
-                    ayah: bookmarkedAyah,
-                  )));
+            context,
+            MaterialPageRoute(
+              builder: (context) => SurahBuilder(
+                arabic: quran[0],
+                sura: bookmarkedSura - 1,
+                suraName: arabicName[bookmarkedSura - 1]['name'],
+                ayah: bookmarkedAyah,
+              ),
+            ),
+          );
         }
       },
       child: Container(
         padding: EdgeInsets.only(
-          left: Dimensions.height20, top: Dimensions.height10,),
-        height: Dimensions.height100+30,
+          left: Dimensions.height20,
+          top: Dimensions.height10,
+        ),
+        height: Dimensions.height100 + 30,
         margin: const EdgeInsets.all(20),
         decoration: BoxDecoration(
-          color: AppColor.paraColor.withOpacity(.4),
-          border: Border.all(
-            color: AppColor.paraColor.withOpacity(.5),
-          ),
+          color: AppColor.paraColor.withValues(alpha: .4),
+          border: Border.all(color: AppColor.paraColor.withValues(alpha: .5)),
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
@@ -83,20 +83,31 @@ class _CustomCardState extends State<CustomCard> {
                 Row(
                   children: [
                     Image.asset("assets/images/v2.png"),
-                    SizedBox(width: Dimensions.height10,),
-                    SmallText(text: "Last Read",color: AppColor.iconColor1,size: Dimensions.font15+1,),
+                    SizedBox(width: Dimensions.height10),
+                    SmallText(
+                      text: "Last Read",
+                      color: AppColor.iconColor1,
+                      size: Dimensions.font15 + 1,
+                    ),
                   ],
                 ),
-                SizedBox(height: Dimensions.height10,),
-                BigText(text: widget.title,color: AppColor.iconColor1,fontWeight: FontWeight.bold,),
-                SizedBox(width: Dimensions.height10,),
-                SmallText(text: widget.numberOfAyah,color: AppColor.iconColor1,),
+                SizedBox(height: Dimensions.height10),
+                BigText(
+                  text: widget.title,
+                  color: AppColor.iconColor1,
+                  fontWeight: FontWeight.bold,
+                ),
+                SizedBox(width: Dimensions.height10),
+                SmallText(
+                  text: widget.numberOfAyah,
+                  color: AppColor.iconColor1,
+                ),
               ],
             ),
-            Expanded(child: Text(""),),
+            Expanded(child: Text("")),
             Padding(
               padding: const EdgeInsets.all(15.0),
-              child: Image.asset("assets/images/v1.png",fit: BoxFit.cover),
+              child: Image.asset("assets/images/v1.png", fit: BoxFit.cover),
             ),
           ],
         ),

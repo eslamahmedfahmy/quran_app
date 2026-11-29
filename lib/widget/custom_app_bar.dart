@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/utills/errors/colors.dart';
 import 'package:quran_app/utills/errors/diminsions.dart';
+
 import 'big_text.dart';
 
 class CustomAppBar extends StatelessWidget {
@@ -9,26 +10,23 @@ class CustomAppBar extends StatelessWidget {
   final VoidCallback? onPress;
   final bool isDrawer;
   final double imageH, imageW;
-  const CustomAppBar(
-      {Key? key,
-        this.url = "assets/images/drawer.png",
-        this.text = "Quran App",
-        this.searchOnPress,
-        this.onPress,
-        this.isDrawer = true,
-        this.imageH = 15,
-        this.imageW = 34,
-      })
-      : super(key: key);
+  const CustomAppBar({
+    super.key,
+    this.url = "assets/images/drawer.png",
+    this.text = "Quran App",
+    this.searchOnPress,
+    this.onPress,
+    this.isDrawer = true,
+    this.imageH = 15,
+    this.imageW = 34,
+  });
 
   @override
   Widget build(BuildContext context) {
     return SafeArea(
       child: Column(
         children: [
-          SizedBox(
-            height: Dimensions.height10,
-          ),
+          SizedBox(height: Dimensions.height10),
           Container(
             padding: EdgeInsets.only(left: Dimensions.height10),
             height: Dimensions.height100 - 30,
@@ -38,26 +36,16 @@ class CustomAppBar extends StatelessWidget {
               children: [
                 (isDrawer == true)
                     ? Builder(
-                  builder: (context) => IconButton(
-                    icon: Image.asset(
-                      url,
-                      height: imageH,
-                      width: imageW,
-                    ),
-                    onPressed: () => Scaffold.of(context).openDrawer(),
-                  ),
-                )
+                        builder: (context) => IconButton(
+                          icon: Image.asset(url, height: imageH, width: imageW),
+                          onPressed: () => Scaffold.of(context).openDrawer(),
+                        ),
+                      )
                     : IconButton(
-                  icon: Image.asset(
-                    url,
-                    height: imageH,
-                    width: imageW,
-                  ),
-                  onPressed:onPress,
-                ),
-                SizedBox(
-                  width: 10,
-                ),
+                        icon: Image.asset(url, height: imageH, width: imageW),
+                        onPressed: onPress,
+                      ),
+                SizedBox(width: 10),
                 BigText(
                   text: text,
                   color: AppColor.textColor,
@@ -72,18 +60,18 @@ class CustomAppBar extends StatelessWidget {
                       margin: const EdgeInsets.all(15),
                       padding: const EdgeInsets.all(3.0),
                       decoration: BoxDecoration(
-                        color: AppColor.paraColor.withOpacity(.4),
+                        color: AppColor.paraColor.withValues(alpha: .4),
                         border: Border.all(
-                          color: AppColor.paraColor.withOpacity(.5),
+                          color: AppColor.paraColor.withValues(alpha: .5),
                         ),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Row(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Icon(Icons.search),
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Icon(Icons.search),
 
-                            /*
+                          /*
                             BlocBuilder<HomeCubit,HomeStates>(
                               builder: (context, state) {
                                 var cubit = HomeCubit.get(context);
@@ -103,11 +91,11 @@ class CustomAppBar extends StatelessWidget {
 
                               },
                             ),*/
-
-                          ]),
+                        ],
+                      ),
                     ),
                   ),
-                )
+                ),
               ],
             ),
           ),

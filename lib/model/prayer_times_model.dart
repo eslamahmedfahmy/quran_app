@@ -1,41 +1,27 @@
 import 'package:equatable/equatable.dart';
 
-class PrayerTimesModel extends Equatable{
-  PrayerTimesModel({
-    required this.code,
-    required this.status,
-    required this.data,
-  });
+class PrayerTimesModel extends Equatable {
   late final int code;
   late final String status;
   late final List<Data> data;
 
-  PrayerTimesModel.fromJson(Map<String, dynamic> json){
+  PrayerTimesModel.fromJson(Map<String, dynamic> json) {
     code = json['code'];
     status = json['status'];
-    data = List.from(json['data']).map((e)=>Data.fromJson(e)).toList();
+    data = List.from(json['data']).map((e) => Data.fromJson(e)).toList();
   }
 
   @override
   // TODO: implement props
-  List<Object?> get props => [
-    code,status,data
-  ];
-
-
+  List<Object?> get props => [code, status, data];
 }
 
-class Data extends Equatable{
-  Data({
-    required this.timings,
-    required this.date,
-    required this.meta,
-  });
+class Data extends Equatable {
   late final Timings timings;
   late final Date date;
   late final Meta meta;
 
-  Data.fromJson(Map<String, dynamic> json){
+  Data.fromJson(Map<String, dynamic> json) {
     timings = Timings.fromJson(json['timings']);
     date = Date.fromJson(json['date']);
     meta = Meta.fromJson(json['meta']);
@@ -43,25 +29,10 @@ class Data extends Equatable{
 
   @override
   // TODO: implement props
-  List<Object?> get props => [timings,date,meta];
-
-
+  List<Object?> get props => [timings, date, meta];
 }
 
-class Timings extends Equatable{
-  Timings({
-    required this.Fajr,
-    required this.Sunrise,
-    required this.Dhuhr,
-    required this.Asr,
-    required this.Sunset,
-    required this.Maghrib,
-    required this.Isha,
-    required this.Imsak,
-    required this.Midnight,
-    required this.Firstthird,
-    required this.Lastthird,
-  });
+class Timings extends Equatable {
   late final String Fajr;
   late final String Sunrise;
   late final String Dhuhr;
@@ -74,7 +45,7 @@ class Timings extends Equatable{
   late final String Firstthird;
   late final String Lastthird;
 
-  Timings.fromJson(Map<String, dynamic> json){
+  Timings.fromJson(Map<String, dynamic> json) {
     Fajr = json['Fajr'];
     Sunrise = json['Sunrise'];
     Dhuhr = json['Dhuhr'];
@@ -90,9 +61,7 @@ class Timings extends Equatable{
 
   @override
   // TODO: implement props
-  List<Object?> get props => [Fajr,Sunrise,Dhuhr,Asr,Sunset,Maghrib,Isha];
-
-
+  List<Object?> get props => [Fajr, Sunrise, Dhuhr, Asr, Sunset, Maghrib, Isha];
 }
 
 class Date {
@@ -107,14 +76,12 @@ class Date {
   late final Gregorian gregorian;
   late final Hijri hijri;
 
-  Date.fromJson(Map<String, dynamic> json){
+  Date.fromJson(Map<String, dynamic> json) {
     readable = json['readable'];
     timestamp = json['timestamp'];
     gregorian = Gregorian.fromJson(json['gregorian']);
     hijri = Hijri.fromJson(json['hijri']);
   }
-
-
 }
 
 class Gregorian {
@@ -135,7 +102,7 @@ class Gregorian {
   late final String year;
   late final Designation designation;
 
-  Gregorian.fromJson(Map<String, dynamic> json){
+  Gregorian.fromJson(Map<String, dynamic> json) {
     date = json['date'];
     format = json['format'];
     day = json['day'];
@@ -144,57 +111,43 @@ class Gregorian {
     year = json['year'];
     designation = Designation.fromJson(json['designation']);
   }
-
-
 }
 
 class Weekday {
-  Weekday({
-    required this.en,
-  });
+  Weekday({required this.en});
   late final String en;
 
-  Weekday.fromJson(Map<String, dynamic> json){
+  Weekday.fromJson(Map<String, dynamic> json) {
     en = json['en'];
   }
 
   Map<String, dynamic> toJson() {
-    final _data = <String, dynamic>{};
-    _data['en'] = en;
-    return _data;
+    final data = <String, dynamic>{};
+    data['en'] = en;
+    return data;
   }
 }
 
 class Month {
-  Month({
-    required this.number,
-    required this.en,
-  });
+  Month({required this.number, required this.en});
   late final int number;
   late final String en;
 
-  Month.fromJson(Map<String, dynamic> json){
+  Month.fromJson(Map<String, dynamic> json) {
     number = json['number'];
     en = json['en'];
   }
-
-
 }
 
 class Designation {
-  Designation({
-    required this.abbreviated,
-    required this.expanded,
-  });
+  Designation({required this.abbreviated, required this.expanded});
   late final String abbreviated;
   late final String expanded;
 
-  Designation.fromJson(Map<String, dynamic> json){
+  Designation.fromJson(Map<String, dynamic> json) {
     abbreviated = json['abbreviated'];
     expanded = json['expanded'];
   }
-
-
 }
 
 class Hijri {
@@ -206,7 +159,6 @@ class Hijri {
     required this.month,
     required this.year,
     required this.designation,
-
   });
   late final String date;
   late final String format;
@@ -216,8 +168,7 @@ class Hijri {
   late final String year;
   late final Designation designation;
 
-
-  Hijri.fromJson(Map<String, dynamic> json){
+  Hijri.fromJson(Map<String, dynamic> json) {
     date = json['date'];
     format = json['format'];
     day = json['day'];
@@ -225,10 +176,7 @@ class Hijri {
     month = Month.fromJson(json['month']);
     year = json['year'];
     designation = Designation.fromJson(json['designation']);
-
   }
-
-
 }
 
 class Meta {
@@ -251,7 +199,7 @@ class Meta {
   late final String school;
   late final Offset offset;
 
-  Meta.fromJson(Map<String, dynamic> json){
+  Meta.fromJson(Map<String, dynamic> json) {
     latitude = json['latitude'];
     longitude = json['longitude'];
     timezone = json['timezone'];
@@ -261,8 +209,6 @@ class Meta {
     school = json['school'];
     offset = Offset.fromJson(json['offset']);
   }
-
-
 }
 
 class Method {
@@ -277,46 +223,34 @@ class Method {
   late final Params params;
   late final Location location;
 
-  Method.fromJson(Map<String, dynamic> json){
+  Method.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     params = Params.fromJson(json['params']);
     location = Location.fromJson(json['location']);
   }
-
-
 }
 
 class Params {
-  Params({
-    required this.Fajr,
-    required this.Isha,
-  });
+  Params({required this.Fajr, required this.Isha});
   late final int Fajr;
   late final int Isha;
 
-  Params.fromJson(Map<String, dynamic> json){
+  Params.fromJson(Map<String, dynamic> json) {
     Fajr = json['Fajr'];
     Isha = json['Isha'];
   }
-
-
 }
 
 class Location {
-  Location({
-    required this.latitude,
-    required this.longitude,
-  });
+  Location({required this.latitude, required this.longitude});
   late final double latitude;
   late final double longitude;
 
-  Location.fromJson(Map<String, dynamic> json){
+  Location.fromJson(Map<String, dynamic> json) {
     latitude = json['latitude'];
     longitude = json['longitude'];
   }
-
-
 }
 
 class Offset {
@@ -341,7 +275,7 @@ class Offset {
   late final int Isha;
   late final int Midnight;
 
-  Offset.fromJson(Map<String, dynamic> json){
+  Offset.fromJson(Map<String, dynamic> json) {
     Imsak = json['Imsak'];
     Fajr = json['Fajr'];
     Sunrise = json['Sunrise'];
@@ -352,6 +286,4 @@ class Offset {
     Isha = json['Isha'];
     Midnight = json['Midnight'];
   }
-
-
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 
 import 'dart:convert';
 
@@ -5,46 +6,44 @@ import 'package:flutter/services.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
-
 int bookmarkedAyah = 1;
 int bookmarkedSura = 1;
 bool fabIsClicked = true;
 
 final ItemScrollController itemScrollController = ItemScrollController();
-final ItemPositionsListener itemPositionsListener =ItemPositionsListener.create();
+final ItemPositionsListener itemPositionsListener =
+    ItemPositionsListener.create();
 
-
-String arabicFont = 'quran';
+// The bundled offline text is plain Unicode (Uthmani), which me_quran covers.
+String arabicFont = 'me_quran';
 double arabicFontSize = 28;
 double mushafFontSize = 40;
-Uri quranAppUrl = Uri.parse('https://github.com/mohamedKhaled655');
 
-Future<void>saveSettings()async{
-  final sharedPreferences=await SharedPreferences.getInstance();
+Future<void> saveSettings() async {
+  final sharedPreferences = await SharedPreferences.getInstance();
   await sharedPreferences.setInt("arabicFontSize", arabicFontSize.toInt());
   await sharedPreferences.setInt("mushafFontSize", mushafFontSize.toInt());
 }
 
-Future getSettings()async{
-  try{
+Future getSettings() async {
+  try {
     final prefs = await SharedPreferences.getInstance();
-    arabicFontSize = await prefs.getInt('arabicFontSize')!.toDouble();
-    mushafFontSize = await prefs.getInt('mushafFontSize')!.toDouble();
-  }catch(_){
+    arabicFontSize = prefs.getInt('arabicFontSize')!.toDouble();
+    mushafFontSize = prefs.getInt('mushafFontSize')!.toDouble();
+  } catch (_) {
     arabicFontSize = 28;
     mushafFontSize = 40;
   }
 }
 
-saveBookMark (surah,ayah)async{
-  final prefs=await SharedPreferences.getInstance();
+Future<void> saveBookMark(int surah, int ayah) async {
+  final prefs = await SharedPreferences.getInstance();
   await prefs.setInt("surah", surah);
   await prefs.setInt("ayah", ayah);
 }
 
-readBookmark() async {
-  print("read book mark called");
+Future<bool> readBookmark() async {
+  debugPrint("read book mark called");
   final prefs = await SharedPreferences.getInstance();
   try {
     bookmarkedAyah = prefs.getInt('ayah')!;
@@ -66,7 +65,7 @@ readBookmark() async {
 // }
 //
 // readLastRead() async {
-//   print("read Last Read called");
+//   debugPrint("read Last Read called");
 //   final prefs = await SharedPreferences.getInstance();
 //   try {
 //
@@ -78,15 +77,15 @@ readBookmark() async {
 // }
 
 List<Map> arabicName = [
-  {"surah": "1",  "name": "الفاتحة", "nameEN": "Al-Fatihah"},
-  {"surah": "2",  "name": "البقرة", "nameEN": "Al-Baqarah"},
-  {"surah": "3",  "name": "آل عمران", "nameEN": "Al-Imran"},
-  {"surah": "4",  "name": "النساء", "nameEN": "An-Nisa'	"},
-  {"surah": "5",  "name": "المائدة", "nameEN": "Al-Ma'idah"},
-  {"surah": "6",  "name": "الأنعام", "nameEN": "Al-An`am"},
-  {"surah": "7",  "name": "الأعراف", "nameEN": "Al-A`raf"},
-  {"surah": "8",  "name": "الأنفال", "nameEN": "Al-Anfal"},
-  {"surah": "9",  "name": "التوبة", "nameEN": "Al-Taubah"},
+  {"surah": "1", "name": "الفاتحة", "nameEN": "Al-Fatihah"},
+  {"surah": "2", "name": "البقرة", "nameEN": "Al-Baqarah"},
+  {"surah": "3", "name": "آل عمران", "nameEN": "Al-Imran"},
+  {"surah": "4", "name": "النساء", "nameEN": "An-Nisa'	"},
+  {"surah": "5", "name": "المائدة", "nameEN": "Al-Ma'idah"},
+  {"surah": "6", "name": "الأنعام", "nameEN": "Al-An`am"},
+  {"surah": "7", "name": "الأعراف", "nameEN": "Al-A`raf"},
+  {"surah": "8", "name": "الأنفال", "nameEN": "Al-Anfal"},
+  {"surah": "9", "name": "التوبة", "nameEN": "Al-Taubah"},
   {"surah": "10", "name": "يونس", "nameEN": "Yunus"},
   {"surah": "11", "name": "هود", "nameEN": "Hud"},
   {"surah": "12", "name": "يوسف", "nameEN": "Yusuf"},
@@ -177,21 +176,21 @@ List<Map> arabicName = [
   {"surah": "97", "name": "القدر", "nameEN": "al-qadr"},
   {"surah": "98", "name": "البينة", "nameEN": "al-Bayyinah"},
   {"surah": "99", "name": "الزلزلة", "nameEN": "Az-Zalzala"},
-  {"surah": "100","name": "العاديات", "nameEN": "al-`Adiyat"},
-  {"surah": "101","name": "القارعة", "nameEN": "al-Qari`ah"},
-  {"surah": "102","name": "التكاثر", "nameEN": "at-Takathur"},
-  {"surah": "103","name": "العصر", "nameEN": "al-`Asr"},
-  {"surah": "104","name": "الهمزة", "nameEN": "al-Humazah"},
-  {"surah": "105","name": "الفيل", "nameEN": "al-Fil"},
-  {"surah": "106","name": "قريش", "nameEN": "al-Quraish"},
-  {"surah": "107","name": "الماعون", "nameEN": "al-Ma`un"},
-  {"surah": "108","name": "الكوثر", "nameEN": "al-Kauthar"},
-  {"surah": "109","name": "الكافرون", "nameEN": "al-Kafirun"},
-  {"surah": "110","name": "النصر", "nameEN": "an-Nasr"},
-  {"surah": "111","name": "المسد", "nameEN": "Al-Masad"},
-  {"surah": "112","name": "الإخلاص", "nameEN": "al-Ikhlas"},
-  {"surah": "113","name": "الفلق", "nameEN": "al-Falaq"},
-  {"surah": "114","name": "الناس", "nameEN": "an-Nas"}
+  {"surah": "100", "name": "العاديات", "nameEN": "al-`Adiyat"},
+  {"surah": "101", "name": "القارعة", "nameEN": "al-Qari`ah"},
+  {"surah": "102", "name": "التكاثر", "nameEN": "at-Takathur"},
+  {"surah": "103", "name": "العصر", "nameEN": "al-`Asr"},
+  {"surah": "104", "name": "الهمزة", "nameEN": "al-Humazah"},
+  {"surah": "105", "name": "الفيل", "nameEN": "al-Fil"},
+  {"surah": "106", "name": "قريش", "nameEN": "al-Quraish"},
+  {"surah": "107", "name": "الماعون", "nameEN": "al-Ma`un"},
+  {"surah": "108", "name": "الكوثر", "nameEN": "al-Kauthar"},
+  {"surah": "109", "name": "الكافرون", "nameEN": "al-Kafirun"},
+  {"surah": "110", "name": "النصر", "nameEN": "an-Nasr"},
+  {"surah": "111", "name": "المسد", "nameEN": "Al-Masad"},
+  {"surah": "112", "name": "الإخلاص", "nameEN": "al-Ikhlas"},
+  {"surah": "113", "name": "الفلق", "nameEN": "al-Falaq"},
+  {"surah": "114", "name": "الناس", "nameEN": "an-Nas"},
 ];
 
 List<int> noOfVerses = [
@@ -308,17 +307,17 @@ List<int> noOfVerses = [
   5,
   4,
   5,
-  6
+  6,
 ];
 
-List arabic =[];
-List malayalam =[];
-List quran =[];
+List arabic = [];
+List quran = [];
 
-Future readJson ()async{
-  final String response =await rootBundle.loadString("assets/hafs_smart_v8.json");
-  final data=json.decode(response);
-  arabic=data["quran"];
-  malayalam=data["malayalam"];
-  return quran=[arabic,malayalam];
+Future readJson() async {
+  final String response = await rootBundle.loadString(
+    "assets/hafs_smart_v8.json",
+  );
+  final data = json.decode(response);
+  arabic = data["quran"];
+  return quran = [arabic];
 }

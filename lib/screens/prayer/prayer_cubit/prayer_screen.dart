@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:quran_app/widget/error_retry.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/screens/prayer/prayer_cubit/prayer_body_screen.dart';
 import 'package:quran_app/screens/prayer/prayer_cubit/prayer_cubit.dart';
@@ -10,6 +11,8 @@ import 'package:quran_app/widget/big_text.dart';
 import 'package:quran_app/widget/custom_app_bar.dart';
 
 class PrayerScreen extends StatefulWidget {
+  const PrayerScreen({super.key});
+
   @override
   State<PrayerScreen> createState() => _PrayerScreenState();
 }
@@ -18,12 +21,8 @@ class _PrayerScreenState extends State<PrayerScreen> {
   DateTime currentDate = DateTime.now();
   //DateTime currentDate1 = DateTime.parse("${DateTime.now().year}-${DateTime.now().month}-31:00:00.000");
 
-  DateTime firstData = DateTime(
-    1999,
-  );
-  DateTime sectData = DateTime(
-    2033,
-  );
+  DateTime firstData = DateTime(1999);
+  DateTime sectData = DateTime(2033);
   ServicesLocation servicesLocation = ServicesLocation();
   //double lat = 29.311955;
   //double lang = 30.659410;
@@ -40,44 +39,55 @@ class _PrayerScreenState extends State<PrayerScreen> {
   @override
   Widget build(BuildContext context) {
     return BlocProvider(
-      create: (context) => PrayerCubit()..getLoc(context),
+      create: (context) => PrayerCubit()..getLoc(),
       child: Scaffold(
         body: Column(
           children: [
-            const  CustomAppBar(),
+            const CustomAppBar(),
 
             BlocBuilder<PrayerCubit, PrayerStates>(
               builder: (context, state) {
                 var cubit = PrayerCubit.get(context);
                 if (state is ServicesLocationSuccessState) {
-                  print(cubit.lat);
+                  debugPrint('${cubit.lat}');
 
                   return PrayerBodyScreen(
                     lat: cubit.lat,
                     long: cubit.lang,
 
-                    day:(currentDate.day==31)?30: currentDate.day,
-                    month:currentDate.month ,
+                    day: (currentDate.day == 31) ? 30 : currentDate.day,
+                    month: currentDate.month,
                     year: currentDate.year,
+                  );
+                } else if (state is ServicesLocationErrorState) {
+                  return Expanded(
+                    flex: 2,
+                    child: ErrorRetry(
+                      message: state.message,
+                      onRetry: cubit.getLoc,
+                    ),
                   );
                 } else {
                   return Expanded(
-                    flex:2,
+                    flex: 2,
                     child: Container(
                       height: Dimensions.height200 - Dimensions.height20,
                       margin: EdgeInsets.only(
-                          left: Dimensions.height20,
-                          right: Dimensions.height20,
-                          top: Dimensions.height20,
-                          bottom: Dimensions.height20),
+                        left: Dimensions.height20,
+                        right: Dimensions.height20,
+                        top: Dimensions.height20,
+                        bottom: Dimensions.height20,
+                      ),
                       decoration: BoxDecoration(
-                        color: AppColor.paraColor.withOpacity(.4),
-                        image:const DecorationImage(
-                            image: AssetImage("assets/images/sl.png"),
-                            fit: BoxFit.fill,
-                            opacity: .8),
+                        color: AppColor.paraColor.withValues(alpha: .4),
+                        image: const DecorationImage(
+                          image: AssetImage("assets/images/sl.png"),
+                          fit: BoxFit.fill,
+                          opacity: .8,
+                        ),
                         borderRadius: BorderRadius.all(
-                            Radius.circular(Dimensions.radius20)),
+                          Radius.circular(Dimensions.radius20),
+                        ),
                       ),
                       child: const Center(child: CircularProgressIndicator()),
                     ),
@@ -92,9 +102,10 @@ class _PrayerScreenState extends State<PrayerScreen> {
                 height: Dimensions.height200 * 1.75,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.only(
-                      bottomLeft: Radius.circular(Dimensions.radius30),
-                      bottomRight: Radius.circular(Dimensions.radius30)),
-                  color: AppColor.paraColor.withOpacity(.4),
+                    bottomLeft: Radius.circular(Dimensions.radius30),
+                    bottomRight: Radius.circular(Dimensions.radius30),
+                  ),
+                  color: AppColor.paraColor.withValues(alpha: .4),
                 ),
                 child: CalendarDatePicker(
                   firstDate: firstData,
@@ -105,8 +116,8 @@ class _PrayerScreenState extends State<PrayerScreen> {
                   onDateChanged: (DateTime dateTime) {
                     setState(() {
                       currentDate = dateTime;
-                      print("currentDate = ");
-                      print(currentDate);
+                      debugPrint("currentDate = ");
+                      debugPrint('$currentDate');
                     });
                   },
                 ),
@@ -118,26 +129,33 @@ class _PrayerScreenState extends State<PrayerScreen> {
               flex: 1,
               child: Container(
                 height: Dimensions.height30 * 2 + Dimensions.height10,
-                margin:
-                const EdgeInsets.only(left: 20, right: 20, top: 18, bottom: 8),
+                margin: const EdgeInsets.only(
+                  left: 20,
+                  right: 20,
+                  top: 18,
+                  bottom: 8,
+                ),
                 decoration: BoxDecoration(
-                  borderRadius:const BorderRadius.only(
-                      topLeft: Radius.circular(15),
-                      bottomRight: Radius.circular(15)),
-                  color: AppColor.paraColor.withOpacity(.4),
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(15),
+                    bottomRight: Radius.circular(15),
+                  ),
+                  color: AppColor.paraColor.withValues(alpha: .4),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Container(
-                        margin: EdgeInsets.only(
-                            right: Dimensions.height20,
-                            left: Dimensions.height20),
-                        child: BigText(
-                          text: "Direction",
-                          color: AppColor.textColor,
-                          fontWeight: FontWeight.bold,
-                        )),
+                      margin: EdgeInsets.only(
+                        right: Dimensions.height20,
+                        left: Dimensions.height20,
+                      ),
+                      child: BigText(
+                        text: "Direction",
+                        color: AppColor.textColor,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
                     IconButton(
                       onPressed: () {},
                       icon: Icon(
@@ -150,7 +168,7 @@ class _PrayerScreenState extends State<PrayerScreen> {
                 ),
               ),
             ),
-            const  Divider(),
+            const Divider(),
           ],
         ),
       ),

@@ -1,22 +1,22 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class SmallText extends StatelessWidget {
-  Color ?color;
+  final Color? color;
   final String text;
-  double size;
-  FontWeight fontWeight;
-  double height;
-  int maxLine;
+  final double size;
+  final FontWeight fontWeight;
+  final double height;
+  final int maxLine;
 
-  SmallText({Key? key,this.size=12,
-    this.color=const Color(0xFFccc7c5),
-    required this.text,this.fontWeight=FontWeight.normal,this.height=1.2,
-    this.maxLine=1,
-  })
-      : super(key: key);
-
-
-
+  const SmallText({
+    super.key,
+    this.size = 12,
+    this.color = const Color(0xFFccc7c5),
+    required this.text,
+    this.fontWeight = FontWeight.normal,
+    this.height = 1.2,
+    this.maxLine = 1,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,6 @@ class SmallText extends StatelessWidget {
       text,
 
       style: TextStyle(
-
         color: color,
         fontSize: size,
         fontWeight: fontWeight,

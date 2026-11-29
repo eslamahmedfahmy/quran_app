@@ -1,42 +1,29 @@
 class JuzModel {
-  JuzModel({
-    required this.code,
-    required this.status,
-    required this.data,
-  });
+  JuzModel({required this.code, required this.status, required this.data});
   late final int code;
   late final String status;
   late final Data data;
 
-  JuzModel.fromJson(Map<String, dynamic> json){
+  JuzModel.fromJson(Map<String, dynamic> json) {
     code = json['code'];
     status = json['status'];
     data = Data.fromJson(json['data']);
   }
-
-
 }
 
 class Data {
-  Data({
-    required this.number,
-    required this.ayahs,
-
-    required this.edition,
-  });
+  Data({required this.number, required this.ayahs, required this.edition});
   late final int number;
   late final List<Ayahs> ayahs;
 
   late final Edition edition;
 
-  Data.fromJson(Map<String, dynamic> json){
+  Data.fromJson(Map<String, dynamic> json) {
     number = json['number'];
-    ayahs = List.from(json['ayahs']).map((e)=>Ayahs.fromJson(e)).toList();
+    ayahs = List.from(json['ayahs']).map((e) => Ayahs.fromJson(e)).toList();
 
     edition = Edition.fromJson(json['edition']);
   }
-
-
 }
 
 class Ayahs {
@@ -63,7 +50,7 @@ class Ayahs {
   late final int hizbQuarter;
   late final bool sajda;
 
-  Ayahs.fromJson(Map<String, dynamic> json){
+  Ayahs.fromJson(Map<String, dynamic> json) {
     number = json['number'];
     text = json['text'];
     surah = Surah.fromJson(json['surah']);
@@ -75,8 +62,6 @@ class Ayahs {
     hizbQuarter = json['hizbQuarter'];
     sajda = json['sajda'];
   }
-
-
 }
 
 class Surah {
@@ -95,7 +80,7 @@ class Surah {
   late final String revelationType;
   late final int numberOfAyahs;
 
-  Surah.fromJson(Map<String, dynamic> json){
+  Surah.fromJson(Map<String, dynamic> json) {
     number = json['number'];
     name = json['name'];
     englishName = json['englishName'];
@@ -103,14 +88,7 @@ class Surah {
     revelationType = json['revelationType'];
     numberOfAyahs = json['numberOfAyahs'];
   }
-
-
 }
-
-
-
-
-
 
 class Edition {
   Edition({
@@ -130,7 +108,7 @@ class Edition {
   late final String type;
   late final String direction;
 
-  Edition.fromJson(Map<String, dynamic> json){
+  Edition.fromJson(Map<String, dynamic> json) {
     identifier = json['identifier'];
     language = json['language'];
     name = json['name'];
@@ -139,6 +117,4 @@ class Edition {
     type = json['type'];
     direction = json['direction'];
   }
-
-
 }

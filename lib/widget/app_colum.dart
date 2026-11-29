@@ -1,37 +1,44 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:quran_app/utills/errors/colors.dart';
 import 'package:quran_app/utills/errors/diminsions.dart';
+
 import 'big_text.dart';
 import 'icon_and_text_widget.dart';
 import 'small_text.dart';
 
 class AppColumn extends StatelessWidget {
   final String text;
-  double size;
+  final double size;
 
-  AppColumn({Key? key,required this.text,this.size=26}) : super(key: key);
+  const AppColumn({super.key, required this.text, this.size = 26});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        BigText(text: text,size:size ,),
-        SizedBox(height: Dimensions.height10,),
+        BigText(text: text, size: size),
+        SizedBox(height: Dimensions.height10),
         Row(
           children: [
             Wrap(
-              children: List.generate(5, (index) {return Icon(Icons.star,color: AppColor.mainColor,size: Dimensions.font15,);}),
+              children: List.generate(5, (index) {
+                return Icon(
+                  Icons.star,
+                  color: AppColor.mainColor,
+                  size: Dimensions.font15,
+                );
+              }),
             ),
-            SizedBox(width: Dimensions.width10,),
+            SizedBox(width: Dimensions.width10),
             SmallText(text: "4.5"),
-            SizedBox(width: Dimensions.width10,),
+            SizedBox(width: Dimensions.width10),
             SmallText(text: "1287"),
-            SizedBox(width: Dimensions.width10,),
+            SizedBox(width: Dimensions.width10),
             SmallText(text: "Comment"),
           ],
         ),
-        SizedBox(height: Dimensions.height10,),
+        SizedBox(height: Dimensions.height10),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
