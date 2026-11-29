@@ -34,6 +34,7 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/hafs_smart_v8.json
 
   fonts:
     - family: quran

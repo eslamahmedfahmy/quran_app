@@ -14,7 +14,8 @@ final ItemScrollController itemScrollController = ItemScrollController();
 final ItemPositionsListener itemPositionsListener =
     ItemPositionsListener.create();
 
-String arabicFont = 'quran';
+// The bundled offline text is plain Unicode (Uthmani), which me_quran covers.
+String arabicFont = 'me_quran';
 double arabicFontSize = 28;
 double mushafFontSize = 40;
 
@@ -310,7 +311,6 @@ List<int> noOfVerses = [
 ];
 
 List arabic = [];
-List malayalam = [];
 List quran = [];
 
 Future readJson() async {
@@ -319,6 +319,5 @@ Future readJson() async {
   );
   final data = json.decode(response);
   arabic = data["quran"];
-  malayalam = data["malayalam"];
-  return quran = [arabic, malayalam];
+  return quran = [arabic];
 }

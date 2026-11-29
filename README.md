@@ -12,8 +12,13 @@ Offline behavior (the device was offline in both shots):
 | --- | --- |
 | ![Cached](docs/screenshots/offline-cached-surah.png) | ![Error](docs/screenshots/offline-error-retry.png) |
 
+The offline tab (bundled text, no network needed):
+
+<img src="docs/screenshots/offline-text.png" width="240">
+
 ## Features
 
+- "Surah Offline" tab: the full Arabic text is bundled in `assets/hafs_smart_v8.json` and works with no network.
 - Surah list and juz list from public APIs, with the Arabic text, an English translation and audio for each surah.
 - Prayer times for the current location and a month calendar.
 - Tasbih counter, morning and evening adhkar, sleeping and praying adhkar, ruqyah and other duas.
@@ -63,11 +68,12 @@ Location is used only to ask the prayer times API for your position. "While in u
 - Quran text, translation and audio: [api.quran.com](https://api.quran.com) (translation: Saheeh International, resource 20).
 - Juz data: [api.alquran.cloud](https://alquran.cloud/api).
 - Prayer times: [api.aladhan.com](https://aladhan.com/prayer-times-api).
-- Fonts: `HafsSmart_08` and `me_quran` are bundled in `assets/`. They are third-party fonts. Their licenses have not been checked in this repository, so check them before you redistribute the app.
+- Offline Arabic text (`assets/hafs_smart_v8.json`): generated from the Uthmani text of [api.quran.com](https://api.quran.com) (`/quran/verses/uthmani`), 6236 verses. It is rendered with the `me_quran` font.
+- Fonts bundled in `assets/`: `me_quran` (license not checked) and `HafsSmart_08` (KFGQPC Hafs Smart; its embedded license allows free use and redistribution but not modification or sale). `HafsSmart_08` is a glyph-coded font and cannot display plain Unicode text.
 
 ## Known gaps
 
-- The "Surah Offline" tab loads `assets/hafs_smart_v8.json`. That file is not in the repository, so the tab shows an error. The "Surah online" tab is the one that works.
+- The file name `hafs_smart_v8.json` is kept from the original code, but the text inside is plain Uthmani Unicode from api.quran.com, not the original KFGQPC glyph codes. That original file was never in the repository.
 - Many identifiers keep their old names (for example `Lenght`, `ad3ya`, `Quarn App` on the start screen). The related lint rules are turned off in `analysis_options.yaml`.
 - Some global mutable state in `lib/shared/component/constains.dart` is still there.
 
@@ -75,8 +81,10 @@ Location is used only to ask the prayer times API for your position. "While in u
 
 Verified:
 - `flutter analyze`: no issues.
-- `flutter test`: 17 tests pass (models parsed from real API samples, error mapping, cache with a fake HTTP adapter, surah cubit, widget).
+- `flutter test`: 18 tests pass (including a check that the offline file has 6236 verses in the right surah order) (models parsed from real API samples, error mapping, cache with a fake HTTP adapter, surah cubit, widget).
 - `flutter build web --release` builds. The screenshots above come from that build in headless Chrome, with the live APIs and a simulated location.
+
+Offline text: checked that every character in it exists in the `me_quran` font and that it renders in the app (screenshot above). It has not been compared word by word with a printed mushaf.
 
 Not verified:
 - The Android and iOS builds on a device or emulator. The CI workflow builds a debug APK on push.
