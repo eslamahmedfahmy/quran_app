@@ -28,7 +28,7 @@ class JuzBodyScreen extends StatelessWidget {
             builder: (context, state) {
               var cubit = JuzCubit.get(context);
 
-              if (cubit.isJuzLoading == true) {
+              if (cubit.juzIsLoaded) {
                 return SingleChildScrollView(
                   child: SafeArea(
                     child: Column(

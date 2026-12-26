@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:quran_app/model/chaper_model.dart';
@@ -29,47 +30,32 @@ class HomeCubit extends Cubit<HomeStates> {
   late ChaptersModel chaptersModel;
   bool isChapter = false;
 
-  void getChapters() {
-    emit(ChapterLoadingState());
-    DioHelper.getData(url: "https://api.quran.com/api/v4/chapters?language=en")
-        .then((value) {
-          chaptersModel = ChaptersModel.fromJson(value.data);
-          isChapter = true;
-          emit(ChapterSuccessState());
-        })
-        .catchError((e) {
-          isChapter = false;
-          debugPrint("error= $e");
+  int _chaptersRequest = 0;
 
-          emit(
-            ChapterErrorState(
-              message: ServiceFailure.fromDioError(e).errorMessage,
-            ),
-          );
-        });
-  }
-  /*
-  Future<ChaptersModel>getChaptersData()async{
-    final response=await Dio().get("https://api.quran.com/api/v4/chapters");
-   if(response.statusCode==200){
-     return ChaptersModel.fromJson(response.data);
-   }
-   else{
-     throw Exception(response.data);
-   }
-  }
-  void getChapters()async{
+  Future<void> getChapters() async {
+    final request = ++_chaptersRequest;
+    isChapter = false;
     emit(ChapterLoadingState());
-    try{
-    emit(ChapterSuccessState());
-    final result=await getChaptersData();
-    isChapter=true;
-    debugPrint("result= "+result.chapters![0].id.toString());
-    }catch (e){
-      isChapter=false;
-      debugPrint("error= "+e.toString());
-      emit(ChapterErrorState(message: e.toString()));
+    try {
+      final value = await DioHelper.getData(
+        url: "https://api.quran.com/api/v4/chapters?language=en",
+      );
+      final model = ChaptersModel.fromJson(value.data);
+      if (isClosed || request != _chaptersRequest) return;
+      chaptersModel = model;
+      isChapter = true;
+      emit(ChapterSuccessState());
+    } catch (error) {
+      if (isClosed || request != _chaptersRequest) return;
+      isChapter = false;
+      debugPrint("chapters error= $error");
+      emit(
+        ChapterErrorState(
+          message: error is DioException
+              ? ServiceFailure.fromDioError(error).errorMessage
+              : 'The server sent an unexpected response. Try again.',
+        ),
+      );
     }
   }
-*/
 }

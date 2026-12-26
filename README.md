@@ -91,7 +91,7 @@ This does not prove behavior on a phone (see below). The player screen creates o
 
 Verified:
 - `flutter analyze`: no issues.
-- `flutter test`: 18 tests pass: models parsed from real API samples, error mapping, cache with a fake HTTP adapter, surah cubit, a widget test, and a check that the offline file has 6236 verses in the right surah order.
+- `flutter test`: 24 tests pass: models parsed from real API samples, error mapping, cache with a fake HTTP adapter, the surah, juz and chapters cubits (including payloads the models cannot parse and a close mid-request), a widget test, and a check that the offline file has 6236 verses in the right surah order.
 - `flutter build web --release` builds. The screenshots above come from that build in headless Chrome, with the live APIs and a simulated location.
 
 Offline text: checked that every character in it exists in the `me_quran` font and that it renders in the app (screenshot above). It has not been compared word by word with a printed mushaf.

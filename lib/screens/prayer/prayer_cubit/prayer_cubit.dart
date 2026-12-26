@@ -55,10 +55,11 @@ class PrayerCubit extends Cubit<PrayerStates> {
         .then((value) {
           prayerTimesModel = PrayerTimesModel.fromJson(value.data);
           isPrayer = true;
-          emit(PrayerSuccessState());
+          if (!isClosed) emit(PrayerSuccessState());
         })
         .catchError((e) {
           isPrayer = false;
+          if (isClosed) return;
           debugPrint("pr= $e");
           emit(
             PrayerErrorState(
